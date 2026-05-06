@@ -39,12 +39,18 @@ CREATE TABLE transactions
 );
 
 -- create default categories
-INSERT INTO categories (name, type, icon, color) VALUES
-('Salario', 'income', 'money', '#4CAF50'),
-('Inversiones', 'income', 'line-chart', '#2196F3'),
-('Comida', 'expense', 'cutlery', '#FF5722'),
-('Transporte', 'expense', 'car', '#795548'),
-('Servicios', 'expense', 'home', '#607D8B'),
-('Entretenimiento', 'expense', 'film', '#9C27B0'),
-('Salud', 'expense', 'medkit', '#F44336'),
-('Educación', 'expense', 'graduation-cap', '#FF9800');
+DO $$ 
+DECLARE
+    v_income VARCHAR2(10) := 'income';
+    v_expense VARCHAR2(10) := 'expense';
+BEGIN
+    INSERT INTO categories (name, type, icon, color) VALUES
+    ('Salario', v_income, 'money', '#4CAF50'),
+    ('Inversiones', v_income, 'line-chart', '#2196F3'),
+    ('Comida', v_expense, 'cutlery', '#FF5722'),
+    ('Transporte', v_expense, 'car', '#795548'),
+    ('Servicios', v_expense, 'home', '#607D8B'),
+    ('Entretenimiento', v_expense, 'film', '#9C27B0'),
+    ('Salud', v_expense, 'medkit', '#F44336'),
+    ('Educación', v_expense, 'graduation-cap', '#FF9800');
+END $$;
