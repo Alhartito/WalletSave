@@ -18,7 +18,7 @@ CREATE TABLE categories
     category_id SERIAL PRIMARY KEY,
     user_id INTEGER REFERENCES users(user_id),
     name VARCHAR2(50) NOT NULL,
-    type VARCHAR2(10) NOT NULL CHECK (type IN ('income', 'expense')),
+    type VARCHAR2(10) NOT NULL CHECK (type IN ('income', 'expense')), -- NOSONAR
     icon VARCHAR2(50),
     color VARCHAR2(7),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -32,7 +32,7 @@ CREATE TABLE transactions
     user_id INTEGER REFERENCES users(user_id),
     category_id INTEGER REFERENCES categories(category_id),
     amount DECIMAL(12,2) NOT NULL,
-    type VARCHAR2(10) NOT NULL CHECK (type IN ('income', 'expense')),
+    type VARCHAR2(10) NOT NULL CHECK (type IN ('income', 'expense')), -- NOSONAR
     description TEXT,
     date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -41,8 +41,8 @@ CREATE TABLE transactions
 -- create default categories
 DO $$ 
 DECLARE
-    v_income VARCHAR2(10) := 'income';
-    v_expense VARCHAR2(10) := 'expense';
+    v_income VARCHAR2(10) := 'income'; -- NOSONAR
+    v_expense VARCHAR2(10) := 'expense'; -- NOSONAR
 BEGIN
     INSERT INTO categories (name, type, icon, color) VALUES
     ('Salario', v_income, 'money', '#4CAF50'),

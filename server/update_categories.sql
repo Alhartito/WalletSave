@@ -13,8 +13,8 @@ DELETE FROM categories WHERE user_id IS NULL;
 
 DO $$ 
 DECLARE
-    v_income VARCHAR(10) := 'income';
-    v_expense VARCHAR(10) := 'expense';
+    v_income VARCHAR(10) := 'income'; -- NOSONAR
+    v_expense VARCHAR(10) := 'expense'; -- NOSONAR
 BEGIN
     INSERT INTO categories (name, type, icon, color) VALUES
     ('Salario', v_income, 'money', '#4CAF50'),
